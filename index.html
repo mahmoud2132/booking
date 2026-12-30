@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ME-Team - طلب حجز</title>
+<meta name="description" content="احجز تصوير الفرح أو الخطوبة مع ME-Team: اختار الباقة والميعاد وأكّد على واتساب.">
+<meta name="theme-color" content="#11110E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ME-Team - طلب حجز">
+<meta property="og:description" content="اختار الباقة والميعاد وأكّد حجزك على واتساب.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23E6B94D'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%231A1506'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #11110E;
+    --card: rgba(30, 29, 24, 0.92);
+    --border: rgba(244, 208, 111, 0.28);
+    --gold: #E6B94D;
+    --gold-dark: #1A1506;
+    --purple: #9B5DE5;
+    --emerald: #10B981;
+    --crimson: #EF4444;
+    --text: #F5F3EE;
+    --muted: #B8B3A6;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif; }
+  body {
+    margin: 0; padding: 0 0 88px 0;
+    background: radial-gradient(circle at top, #252218 0%, var(--bg) 55%);
+    color: var(--text); min-height: 100vh;
+  }
+  .container { max-width: 520px; margin: 0 auto; padding: 18px 16px; }
+  .hero { text-align: center; padding: 20px 12px 16px; }
+  .brand-circle {
+    width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 12px;
+    background: rgba(230,185,77,0.14); border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 800; color: var(--gold);
+  }
+  h1 { margin: 0; font-size: 26px; color: var(--gold); }
+  .tagline { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 16px; margin-bottom: 14px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 17px; color: var(--gold); }
+  .note-banner {
+    background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.45);
+    color: #FCA5A5; border-radius: 12px; padding: 9px 12px; font-size: 12px;
+    font-weight: 700; text-align: center; margin-bottom: 12px;
+  }
+  .pkg {
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 16px;
+    padding: 13px; margin-bottom: 10px; cursor: pointer;
+    background: rgba(255,255,255,0.03); transition: all 0.2s ease;
+  }
+  .pkg.selected { border-width: 2px; background: rgba(255,255,255,0.07); }
+  .pkg-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .pkg-name { font-size: 16px; font-weight: 800; }
+  .pkg-price { font-size: 15px; font-weight: 800; white-space: nowrap; }
+  .pkg-slots { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .inclusions {
+    margin: 10px 0 0; padding: 10px 16px 0 0; border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 12.5px; line-height: 1.7; color: var(--text);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .chip {
+    border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05);
+    color: var(--text); padding: 9px 13px; border-radius: 999px; font-size: 12.5px;
+    font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--gold); color: var(--gold-dark); border-color: var(--gold); }
+  .chip.purple.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .chip.green.active { background: var(--emerald); color: #062118; border-color: var(--emerald); }
+  .chip.red.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+  label { display: block; font-size: 12.5px; color: var(--muted); margin: 10px 0 5px; font-weight: 600; }
+  input, textarea {
+    width: 100%; background: rgba(0,0,0,0.34); color: var(--text);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 13px;
+    padding: 12px; font-size: 14px; outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--gold); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .summary-row {
+    display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.08);
+  }
+  .summary-row:last-child { border-bottom: none; font-size: 16px; font-weight: 800; color: var(--gold); padding-top: 9px; }
+  .btn-main {
+    width: 100%; padding: 14px; border: none; border-radius: 15px;
+    background: var(--gold); color: var(--gold-dark); font-size: 15px;
+    font-weight: 800; cursor: pointer; margin-top: 12px;
+  }
+  .btn-wa { background: var(--emerald); color: #fff; }
+  .btn-secondary {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    padding: 12px; border-radius: 13px; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; margin-top: 8px; border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.06); color: var(--text);
+  }
+  .btn-copy {
+    background: var(--gold); color: var(--gold-dark); border: none;
+  }
+  .btn-wa-outline {
+    background: rgba(16,185,129,0.14); color: #34D399; border: 1px solid rgba(16,185,129,0.45);
+  }
+  .inline-error {
+    background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.5);
+    color: #FCA5A5; border-radius: 12px; padding: 10px 12px; font-size: 12.5px;
+    font-weight: 700; text-align: center; margin-top: 10px;
+  }
+  .wa-hint {
+    background: rgba(230,185,77,0.11); border: 1px solid rgba(230,185,77,0.35);
+    color: #F4D06F; border-radius: 12px; padding: 9px 11px; font-size: 11.5px;
+    line-height: 1.6; text-align: center; margin-top: 10px;
+  }
+  .wa-fallback-box {
+    margin-top: 14px; padding: 13px; border-radius: 15px;
+    background: rgba(16,185,129,0.09); border: 1px solid rgba(16,185,129,0.42);
+  }
+  .wa-status {
+    font-size: 12.5px; font-weight: 700; color: #6EE7B7; text-align: center;
+    margin: 0 0 8px; line-height: 1.5;
+  }
+  .wa-preview-text {
+    font-size: 12.5px; line-height: 1.65; resize: none; background: rgba(0,0,0,0.45);
+    border-color: rgba(16,185,129,0.35); color: #F5F3EE;
+  }
+  .wa-phone-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--muted); margin-top: 8px; padding-top: 8px;
+    border-top: 1px dashed rgba(255,255,255,0.12);
+  }
+  .wa-phone-num { color: var(--gold); font-weight: 800; direction: ltr; unicode-bidi: embed; }
+  .tab-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(20, 19, 15, 0.96); border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex; justify-content: space-around; padding: 8px 6px;
+  }
+  .tab-btn {
+    flex: 1; background: transparent; border: none; color: var(--muted);
+    padding: 9px 4px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--gold); color: var(--gold-dark); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <section id="tab-0">
+    <div class="hero">
+      <div class="brand-circle">M</div>
+      <h1>ME-Team</h1>
+      <p class="tagline">إدارة حجوزات التصوير والتسليم</p>
+      <button class="btn-main" onclick="goTab(1)">اختار باقة وابدأ</button>
+    </div>
+    <div class="card">
+      <h2>إزاي الحجز بيمشي</h2>
+      <div class="summary-row"><span>1</span><span>اختار الباقة وشوف مشتملاتها</span></div>
+      <div class="summary-row"><span>2</span><span>حدد التاريخ ووقت التصوير والمكان</span></div>
+      <div class="summary-row"><span>3</span><span>اكتب بياناتك وأكّد على واتساب</span></div>
+      <p style="font-size:12px;color:var(--muted);margin:10px 0 0;text-align:center;">الحجز بيبقى مبدئي لحد ما الاستوديو يأكده ويتواصل معاك. مفيش دفع على الصفحة.</p>
+    </div>
+    <div class="card">
+      <h2>بيانات الاستوديو</h2>
+      <div class="summary-row"><span>الموبايل</span><span>01119574018</span></div>
+      <div class="summary-row"><span>الواتساب</span><span>01119574018</span></div>
+      <div class="summary-row"><span>التسليم</span><span>تسليم الصور والفيديوهات خلال المدة المتفق عليها بعد سداد المبلغ كاملاً</span></div>
+    </div>
+  </section>
+
+  <section id="tab-1" class="hidden">
+    <div class="card">
+      <h2>الباقات</h2>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">اضغط على أي باقة لعرض مشتملاتها بالكامل</p>
+      <div class="note-banner">متاح ألبوم أكبر 30×80 بيزيد 700 جنيه</div>
+      <div id="packages-list"></div>
+      <div id="addons-box" class="hidden" style="margin-top:12px;">
+        <label>إضافات اختيارية</label>
+        <div class="chips" id="addons-chips"></div>
+      </div>
+      <button class="btn-main" onclick="goTab(2)">التالي: اليوم والوقت والمكان</button>
+    </div>
+  </section>
+
+  <section id="tab-2" class="hidden">
+    <div class="card">
+      <h2 id="booking-heading">اليوم والوقت والمكان</h2>
+      <div id="engagement-options" class="hidden">
+        <label>اختر نوع الخطوبة (بدون ألبومات):</label>
+        <div class="chips">
+          <button type="button" class="chip purple active" id="eng-session-btn" onclick="setEngHall(false)">سشن فقط (1200 ج.م)</button>
+          <button type="button" class="chip purple" id="eng-hall-btn" onclick="setEngHall(true)">سشن وقاعة (1900 ج.م)</button>
+        </div>
+      </div>
+      <label>تاريخ المناسبة</label>
+      <input type="date" id="eventDate">
+      <label>وقت التصوير</label>
+      <input type="time" id="eventTime">
+      <div class="chips" id="time-presets">
+        <button type="button" class="chip" onclick="setPresetTime('14:00')">02:00 م</button>
+        <button type="button" class="chip" onclick="setPresetTime('16:00')">04:00 م</button>
+        <button type="button" class="chip" onclick="setPresetTime('18:00')">06:00 م</button>
+        <button type="button" class="chip" onclick="setPresetTime('20:00')">08:00 م</button>
+      </div>
+      <label>مكان السيشن</label>
+      <div class="chips" id="venue-chips"></div>
+      <input type="text" id="sessionLocation" placeholder="أو اكتب مكان السيشن" style="margin-top:8px;">
+      <div id="hall-wrap">
+        <label>اسم القاعة</label>
+        <input type="text" id="hallLocation" placeholder="اختياري">
+      </div>
+      <div id="room-wrap">
+        <label>الغرفة</label>
+        <input type="text" id="roomLocation" placeholder="اختياري">
+      </div>
+      <label>ملاحظات إضافية</label>
+      <textarea id="notes" rows="2" placeholder="أي تفاصيل تانية..."></textarea>
+      <button class="btn-main" onclick="goTab(3)">التالي: بياناتك وتأكيد الحجز</button>
+    </div>
+  </section>
+
+  <section id="tab-3" class="hidden">
+    <div class="card">
+      <h2>بياناتك</h2>
+      <div id="names-wedding" class="row">
+        <div>
+          <label>اسم العريس</label>
+          <input type="text" id="groomName" placeholder="الاسم">
+        </div>
+        <div id="bride-wrap">
+          <label>اسم العروسة</label>
+          <input type="text" id="brideName" placeholder="الاسم">
+        </div>
+      </div>
+      <label>رقم الموبايل</label>
+      <input type="tel" id="phone" placeholder="01xxxxxxxxx">
+      <label>هل توافق على نشر الصور على فيسبوك أو إنستجرام؟</label>
+      <div class="chips">
+        <button type="button" class="chip green" id="consent-yes" onclick="setConsent('موافق')">موافق</button>
+        <button type="button" class="chip red" id="consent-no" onclick="setConsent('لا أوافق')">لا أوافق</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>ملخص الحجز</h2>
+      <div id="summary-body"></div>
+      <div id="form-error" class="inline-error hidden"></div>
+      <button type="button" class="btn-main btn-wa" onclick="confirmWhatsApp()">أكد الحجز على واتساب</button>
+      <p style="font-size:11.5px;color:var(--muted);text-align:center;margin:8px 0 0;">هتفتح محادثة واتساب مع الاستوديو فيها كل تفاصيل حجزك.</p>
+      <div class="wa-hint">
+        💡 لو فتحت الصفحة من داخل واتساب ومافتحش الرابط، اختار <b>فتح في المتصفح (Chrome / Safari)</b> من القائمة، أو انسخ رسالة الحجز بالأسفل وابعتها لنا هنا.
+      </div>
+      <div id="wa-fallback-box" class="wa-fallback-box hidden">
+        <p id="wa-copy-status" class="wa-status">تم تجهيز رسالة الحجز! انسخها والصقها في واتساب واضغط إرسال.</p>
+        <textarea id="wa-msg-preview" class="wa-preview-text" rows="8" readonly></textarea>
+        <button type="button" class="btn-secondary btn-copy" id="copy-msg-btn" onclick="copyBookingMsg()">نسخ رسالة الحجز</button>
+        <a id="wa-fallback-link" class="btn-secondary btn-wa-outline" target="_blank" rel="noopener">فتح واتساب (في المتصفح)</a>
+        <a id="wa-app-link" class="btn-secondary" style="font-size:12px;padding:9px;color:#B8B3A6;">فتح تطبيق واتساب مباشرة</a>
+        <div class="wa-phone-row">
+          <span>رقم واتساب الاستوديو</span>
+          <span class="wa-phone-num">01119574018</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="tab-bar">
+  <button class="tab-btn active" onclick="goTab(0)">الرئيسية</button>
+  <button class="tab-btn" onclick="goTab(1)">الباقات</button>
+  <button class="tab-btn" onclick="goTab(2)">الحجز</button>
+  <button class="tab-btn" onclick="goTab(3)">بياناتك</button>
+</nav>
+
+<script>
+const STUDIO_NAME = "ME-Team";
+const WA_NUMBER = "201119574018";
+const PROMO_PRICE = 2500;
+const HALL_SHOW_PRICE = 500;
+const ALBUM_PRICE = 700;
+const ENG_ONLY = 1200;
+const ENG_HALL = 1900;
+const PACKAGES = [{
+                    id: "PLATINUM",
+                    name: "بلاتينيوم",
+                    price: 2200,
+                    color: "#C07A4A",
+                    isEngagement: false,
+                    slots: "مكان السيشن",
+                    hasHall: false,
+                    hasRoom: false,
+                    supportsPromo: true,
+                    supportsHallShow: true,
+                    supportsAlbum: true,
+                    inclusions: ["تصوير سشن عدد صور مفتوح","تصوير صور عائلية","كل الصور بتتسلم + ايديت","ألبوم كريستال 30×45","ألبوم صغير","استند مكتب","سلسلة ومدلية","تابلوه خشب كبير 30×40"]
+                },
+{
+                    id: "SILVER",
+                    name: "فضي",
+                    price: 2900,
+                    color: "#9AA5B1",
+                    isEngagement: false,
+                    slots: "السيشن، القاعة",
+                    hasHall: true,
+                    hasRoom: false,
+                    supportsPromo: true,
+                    supportsHallShow: true,
+                    supportsAlbum: true,
+                    inclusions: ["تصوير سشن عدد صور مفتوح","تصوير صور عائلية + القاعة","كل الصور بتتسلم + ايديت","ألبوم كريستال 30×45","ألبوم صغير","استند مكتب","سلسلة ومدلية","تابلوه خشب كبير 30×40"]
+                },
+{
+                    id: "GOLD",
+                    name: "ذهبي",
+                    price: 3700,
+                    color: "#E6B94D",
+                    isEngagement: false,
+                    slots: "السيشن، القاعة، الغرفة",
+                    hasHall: true,
+                    hasRoom: true,
+                    supportsPromo: true,
+                    supportsHallShow: true,
+                    supportsAlbum: true,
+                    inclusions: ["تصوير تجهيزات وكجول قبل سشن الزفاف + فريست لوك + فيديوهات ريلز (نهاري فقط)","تصوير سشن عدد صور مفتوح","تصوير صور عائلية + القاعة","كل الصور بتتسلم + ايديت","ألبوم كريستال 30×45","ألبوم صغير واستند مكتب","سلسلة ومدلية","تابلوه خشب كبير 30×40"]
+                },
+{
+                    id: "DIAMOND",
+                    name: "ماسي",
+                    price: 5500,
+                    color: "#38BDF8",
+                    isEngagement: false,
+                    slots: "السيشن، القاعة، الغرفة",
+                    hasHall: true,
+                    hasRoom: true,
+                    supportsPromo: false,
+                    supportsHallShow: true,
+                    supportsAlbum: true,
+                    inclusions: ["تصوير تجهيزات وكجول قبل سشن الزفاف + فريست لوك + فيديوهات ريلز (نهاري فقط)","تصوير برومو فيديو لليوم كامل","تصوير سشن عدد صور مفتوح","تصوير صور عائلية وتصوير قاعة","كل الصور بتتسلم وبيتعملها ايديت","ألبوم كريستال 30×45","ألبوم صغير واستند وسلسلة ومدلية","تابلوه خشب كبير 30×40"]
+                },
+{
+                    id: "VIP",
+                    name: "VIP",
+                    price: 7000,
+                    color: "#EF4444",
+                    isEngagement: false,
+                    slots: "السيشن، القاعة، الغرفة",
+                    hasHall: true,
+                    hasRoom: true,
+                    supportsPromo: false,
+                    supportsHallShow: false,
+                    supportsAlbum: false,
+                    inclusions: ["تصوير سشن كاجول قبل الفرح","تصوير تجهيزات وكجول قبل سشن الزفاف + فريست لوك + فيديوهات ريلز (نهاري فقط)","تصوير برومو فيديو لليوم كامل + عرض في القاعة","تصوير سشن عدد صور مفتوح","تصوير صور عائلية وتصوير قاعة","كل الصور بتتسلم وبيتعملها ايديت","ألبوم كريستال 30×80","ألبوم صغير واستند وسلسلة ومدلية","تابلوه خشب كبير 40×50"]
+                },
+{
+                    id: "ENGAGEMENT",
+                    name: "خطوبة",
+                    price: 1200,
+                    color: "#9B5DE5",
+                    isEngagement: true,
+                    slots: "سيشن فقط (1200) أو سيشن وقاعة (1900) بدون ألبومات",
+                    hasHall: true,
+                    hasRoom: false,
+                    supportsPromo: false,
+                    supportsHallShow: false,
+                    supportsAlbum: false,
+                    inclusions: ["سيشن فقط: 1200 ج.م (بدون ألبومات)","سيشن وقاعة: 1900 ج.م (بدون ألبومات)","تصوير وتعديل احترافي للصور","تسليم ديجيتال كامل بجودة عالية"]
+                }];
+const VENUES = ["توليب","البارون","اسطنبول","افلاطون","ايفرجرين"];
+
+let state = {
+  pkg: PACKAGES.find(p => p.id === "GOLD") || PACKAGES[0],
+  engHall: false,
+  hasPromo: false,
+  hasHallShow: false,
+  hasAlbum: false,
+  consent: ""
+};
+
+function goTab(idx) {
+  for (let i = 0; i < 4; i++) {
+    document.getElementById("tab-" + i).classList.toggle("hidden", i !== idx);
+    document.querySelectorAll(".tab-btn")[i].classList.toggle("active", i === idx);
+  }
+  if (idx === 2) updateBookingFields();
+  if (idx === 3) renderSummary();
+  window.scrollTo(0, 0);
+}
+
+function renderPackages() {
+  const list = document.getElementById("packages-list");
+  list.innerHTML = "";
+  PACKAGES.forEach(p => {
+    const sel = state.pkg && state.pkg.id === p.id;
+    const div = document.createElement("div");
+    div.className = "pkg" + (sel ? " selected" : "");
+    div.style.borderColor = sel ? p.color : "rgba(255,255,255,0.14)";
+    const priceLabel = p.isEngagement ? ("تبدأ من " + p.price + " ج.م") : (p.price + " ج.م");
+    const incHtml = sel && p.inclusions.length ? "<ul class='inclusions'>" + p.inclusions.map(i => "<li>" + i + "</li>").join("") + "</ul>" : "";
+    div.innerHTML = "<div class='pkg-head'><div class='pkg-name' style='color:" + p.color + "'>" + p.name + "</div><div class='pkg-price'>" + priceLabel + "</div></div><div class='pkg-slots'>" + (p.isEngagement ? "سيشن فقط " + ENG_ONLY + " أو سيشن وقاعة " + ENG_HALL + " (بدون ألبومات)" : "تشمل: " + p.slots) + "</div>" + incHtml;
+    div.onclick = () => {
+      state.pkg = p;
+      if (!p.supportsPromo) state.hasPromo = false;
+      if (!p.supportsHallShow) state.hasHallShow = false;
+      if (!p.supportsAlbum) state.hasAlbum = false;
+      renderPackages();
+      renderAddons();
+    };
+    list.appendChild(div);
+  });
+}
+
+function renderAddons() {
+  const box = document.getElementById("addons-box");
+  const chips = document.getElementById("addons-chips");
+  const p = state.pkg;
+  if (!p || p.isEngagement || (!p.supportsPromo && !p.supportsHallShow && !p.supportsAlbum)) {
+    box.classList.add("hidden"); return;
+  }
+  box.classList.remove("hidden");
+  chips.innerHTML = "";
+  if (p.supportsPromo) addAddonChip(chips, "برومو (+" + PROMO_PRICE + " ج.م)", state.hasPromo, () => { state.hasPromo = !state.hasPromo; renderAddons(); });
+  if (p.supportsHallShow) addAddonChip(chips, "عرض في القاعة (+" + HALL_SHOW_PRICE + " ج.م)", state.hasHallShow, () => { state.hasHallShow = !state.hasHallShow; renderAddons(); });
+  if (p.supportsAlbum) addAddonChip(chips, "ألبوم 30×80 (+" + ALBUM_PRICE + " ج.م)", state.hasAlbum, () => { state.hasAlbum = !state.hasAlbum; renderAddons(); });
+}
+
+function addAddonChip(parent, text, active, onClick) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip" + (active ? " active" : "");
+  b.textContent = text;
+  b.onclick = onClick;
+  parent.appendChild(b);
+}
+
+function setEngHall(val) {
+  state.engHall = val;
+  document.getElementById("eng-session-btn").classList.toggle("active", !val);
+  document.getElementById("eng-hall-btn").classList.toggle("active", val);
+  updateBookingFields();
+}
+
+function setPresetTime(val) {
+  document.getElementById("eventTime").value = val;
+}
+
+function formatArabicTime(hhmm) {
+  if (!hhmm || !hhmm.includes(":")) return "";
+  const [hStr, mStr] = hhmm.split(":");
+  let h = parseInt(hStr, 10);
+  const period = h >= 12 ? "م" : "ص";
+  if (h === 0) h = 12;
+  else if (h > 12) h -= 12;
+  return String(h).padStart(2, "0") + ":" + mStr + " " + period;
+}
+
+function updateBookingFields() {
+  const isEng = state.pkg.isEngagement;
+  document.getElementById("engagement-options").classList.toggle("hidden", !isEng);
+  document.getElementById("booking-heading").textContent = isEng ? "تفاصيل حجز الخطوبة" : "اليوم والوقت والمكان";
+  document.getElementById("hall-wrap").classList.toggle("hidden", isEng ? !state.engHall : !state.pkg.hasHall);
+  document.getElementById("room-wrap").classList.toggle("hidden", isEng || !state.pkg.hasRoom);
+  document.getElementById("bride-wrap").classList.toggle("hidden", isEng);
+}
+
+function setConsent(val) {
+  state.consent = val;
+  document.getElementById("consent-yes").classList.toggle("active", val === "موافق");
+  document.getElementById("consent-no").classList.toggle("active", val === "لا أوافق");
+  renderSummary();
+}
+
+function calcTotal() {
+  const p = state.pkg;
+  if (p.isEngagement) return state.engHall ? ENG_HALL : ENG_ONLY;
+  let t = p.price;
+  if (state.hasPromo && p.supportsPromo) t += PROMO_PRICE;
+  if (state.hasHallShow && p.supportsHallShow) t += HALL_SHOW_PRICE;
+  if (state.hasAlbum && p.supportsAlbum) t += ALBUM_PRICE;
+  return t;
+}
+
+function getAddonsList() {
+  const p = state.pkg;
+  if (p.isEngagement) return state.engHall ? "سيشن وقاعة (بدون ألبومات)" : "سيشن فقط (بدون ألبومات)";
+  const a = [];
+  if (state.hasPromo && p.supportsPromo) a.push("برومو");
+  if (state.hasHallShow && p.supportsHallShow) a.push("عرض في القاعة");
+  if (state.hasAlbum && p.supportsAlbum) a.push("ألبوم 30×80");
+  return a.join(" • ");
+}
+
+function renderSummary() {
+  const dt = document.getElementById("eventDate").value || "لم يُحدد";
+  const tm = formatArabicTime(document.getElementById("eventTime").value) || "لم يُحدد";
+  const loc = document.getElementById("sessionLocation").value || "بدون";
+  const addons = getAddonsList() || "بدون";
+  document.getElementById("summary-body").innerHTML =
+    "<div class='summary-row'><span>الباقة</span><span>" + state.pkg.name + "</span></div>" +
+    "<div class='summary-row'><span>الإضافات</span><span>" + addons + "</span></div>" +
+    "<div class='summary-row'><span>التاريخ</span><span>" + dt + "</span></div>" +
+    "<div class='summary-row'><span>وقت التصوير</span><span>" + tm + "</span></div>" +
+    "<div class='summary-row'><span>المكان</span><span>" + loc + "</span></div>" +
+    "<div class='summary-row'><span>النشر على السوشيال</span><span>" + (state.consent || "لم يُحدد") + "</span></div>" +
+    "<div class='summary-row'><span>الإجمالي</span><span>" + calcTotal() + " ج.م</span></div>";
+}
+
+let lastBookingMsg = "";
+
+function showFormError(msg) {
+  const err = document.getElementById("form-error");
+  if (!err) return;
+  if (!msg) { err.classList.add("hidden"); err.textContent = ""; return; }
+  err.textContent = msg;
+  err.classList.remove("hidden");
+  err.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function copyTextSafe(text) {
+  let copied = false;
+  try {
+    const preview = document.getElementById("wa-msg-preview");
+    if (preview) {
+      preview.value = text;
+      preview.focus();
+      preview.select();
+      preview.setSelectionRange(0, text.length);
+      copied = document.execCommand("copy");
+    }
+  } catch (e) {}
+  if (!copied) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      copied = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { navigator.clipboard.writeText(text).catch(function() {}); } catch (e) {}
+  }
+  return copied;
+}
+
+function copyBookingMsg() {
+  if (!lastBookingMsg) return;
+  const ok = copyTextSafe(lastBookingMsg);
+  const status = document.getElementById("wa-copy-status");
+  const btn = document.getElementById("copy-msg-btn");
+  if (status) {
+    status.textContent = ok
+      ? "✅ تم نسخ رسالة الحجز بنجاح — الصقها في محادثة واتساب واضغط إرسال."
+      : "اضغط مطولاً داخل المربع واختر (نسخ)، ثم الصقها في محادثة واتساب.";
+  }
+  if (btn && ok) {
+    btn.textContent = "تم النسخ ✓";
+    setTimeout(function() { btn.textContent = "نسخ رسالة الحجز"; }, 2000);
+  }
+}
+
+function confirmWhatsApp() {
+  const groomInput = document.getElementById("groomName");
+  const groom = groomInput.value.trim();
+  const bride = document.getElementById("brideName").value.trim();
+  const phoneInput = document.getElementById("phone");
+  const phone = phoneInput.value
+    .replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632)
+    .replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776)
+    .replace(/[^0-9]/g, "")
+    .replace(/^(0020|20)(?=1)/, "0");
+  if (!groom) {
+    showFormError("من فضلك اكتب الاسم أولاً قبل تأكيد الحجز.");
+    try { groomInput.focus(); } catch (e) {}
+    return;
+  }
+  if (!/^01[0125][0-9]{8}$/.test(phone)) {
+    showFormError(phone ? "رقم الموبايل غير صحيح، اكتب 11 رقم يبدأ بـ 01." : "من فضلك اكتب رقم الموبايل قبل تأكيد الحجز.");
+    try { phoneInput.focus(); } catch (e) {}
+    return;
+  }
+  showFormError("");
+  const isEng = state.pkg.isEngagement;
+  const dt = document.getElementById("eventDate").value || "";
+  const tm = formatArabicTime(document.getElementById("eventTime").value);
+  const loc = document.getElementById("sessionLocation").value.trim();
+  const hall = document.getElementById("hall-wrap").classList.contains("hidden") ? "" : document.getElementById("hallLocation").value.trim();
+  const room = document.getElementById("room-wrap").classList.contains("hidden") ? "" : document.getElementById("roomLocation").value.trim();
+  const notes = document.getElementById("notes").value.trim();
+  const addons = getAddonsList();
+  const lines = [
+    "طلب حجز جديد - " + STUDIO_NAME,
+    "المناسبة: " + (isEng ? "خطوبة" : "زفاف (Wedding)"),
+    "الاسم: " + (isEng || !bride ? groom : groom + " & " + bride)
+  ];
+  lines.push("الموبايل: " + phone);
+  if (dt) lines.push("التاريخ: " + dt);
+  if (tm) lines.push("وقت التصوير: " + tm);
+  lines.push("الباقة: " + state.pkg.name);
+  if (addons) lines.push("الإضافات: " + addons);
+  if (loc) lines.push("السيشن: " + loc);
+  if (hall) lines.push("القاعة: " + hall);
+  if (room) lines.push("الغرفة: " + room);
+  if (state.consent) lines.push("النشر على فيسبوك وإنستجرام: " + state.consent);
+  lines.push("الإجمالي: " + calcTotal() + " ج.م");
+  if (notes) lines.push("ملاحظات: " + notes);
+
+  const msg = lines.join("\n");
+  lastBookingMsg = msg;
+  const encoded = encodeURIComponent(msg);
+  const url = "https://wa.me/" + WA_NUMBER + "?text=" + encoded;
+  const appUrl = "whatsapp://send?phone=" + WA_NUMBER + "&text=" + encoded;
+
+  const box = document.getElementById("wa-fallback-box");
+  const preview = document.getElementById("wa-msg-preview");
+  const fallback = document.getElementById("wa-fallback-link");
+  const appLink = document.getElementById("wa-app-link");
+  const status = document.getElementById("wa-copy-status");
+  if (preview) preview.value = msg;
+  if (fallback) fallback.href = url;
+  if (appLink) appLink.href = appUrl;
+  if (box) {
+    box.classList.remove("hidden");
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  const copied = copyTextSafe(msg);
+  if (status) {
+    status.textContent = copied
+      ? "✅ تم نسخ تفاصيل الحجز — لو لم يفتح واتساب تلقائياً، الصق الرسالة في المحادثة واضغط إرسال."
+      : "تم تجهيز رسالة الحجز — اضغط (نسخ رسالة الحجز) أو افتح الصفحة في Chrome ثم أرسلها على واتساب.";
+  }
+  setTimeout(function() {
+    try { window.location.href = url; } catch (e) {}
+  }, 220);
+}
+
+const vWrap = document.getElementById("venue-chips");
+VENUES.forEach(v => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip";
+  b.textContent = v;
+  b.onclick = () => { document.getElementById("sessionLocation").value = v; };
+  vWrap.appendChild(b);
+});
+const now = new Date();
+const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+document.getElementById("eventDate").min = today;
+document.getElementById("eventDate").value = today;
+renderPackages();
+renderAddons();
+updateBookingFields();
+</script>
+</body>
+</html>
